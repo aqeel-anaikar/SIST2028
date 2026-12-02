@@ -1,0 +1,24 @@
+git config --global user.name "aqeel-anaikar"
+
+git config --global user.email "your mail id"
+
+
+git config --list
+
+git init
+
+git add .
+
+git commit -m "first commit"
+
+git status
+
+git branch -M main
+git remote add origin https://github.com/aqeel-anaikar/SIST2028.git
+git push -u origin main
+
+
+
+
+
+
