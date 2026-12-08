@@ -19,6 +19,37 @@ class DoublyLinkedList{
         head.prev = newnode;
         head = newnode;
     }
+
+    public void insertAtEnd(int data){
+        node newnode = new node(data);
+        if(head == null){
+            head = tail = newnode; return ;
+        }
+        node temphead = head;
+        while (temphead.next!=null) {
+            temphead = temphead.next;
+        }temphead.next = newnode;
+        newnode.prev = temphead;
+        tail = newnode;
+    }
+    public void deleteAtBegin(){
+        head=head.next;
+        head.prev = null;
+    }
+
+    public void deleteAtEnd(){
+        if (head==null || tail== null) return ;
+
+        if(head.next == null){
+            head = tail= null;return;
+        }
+        node temphead = head;
+        while (temphead.next.next != null) {
+            temphead = temphead.next;
+        }
+        temphead.next = null;
+        tail = tail.prev;
+    }
     
     public void printH2T(){
         node temphead = head;
@@ -39,12 +70,11 @@ class DoublyLinkedList{
 public class Main2 {
 public static void main(String[] args) {
     DoublyLinkedList dl = new DoublyLinkedList();
-    dl.insertAtBegin(10);
-    dl.insertAtBegin(20);
-    dl.insertAtBegin(30);
-    dl.insertAtBegin(40);
-    dl.insertAtBegin(50);
-    dl.printT2H();
+    dl.insertAtEnd(10);
+   dl.deleteAtEnd();
+   dl.printH2T();
+   System.out.println();
+   dl.printT2H();
 }
 }
 
